@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christian Aditya Wardana — IT Support & Network Technician Portfolio</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"Fira Code"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar & Smooth Transitions */
+        :root {
+            --accent-50: #f0f9ff;
+            --accent-100: #e0f2fe;
+            --accent-400: #38bdf8;
+            --accent-500: #0ea5e9;
+            --accent-600: #0284c7;
+            --accent-700: #0369a1;
+            --accent-900: #0c4a6e;
+            --accent-950: #082f49;
+            --accent-rgb: 2, 132, 199;
+        }
+
+        [data-palette="emerald"] {
+            --accent-50: #ecfdf5;
+            --accent-100: #d1fae5;
+            --accent-400: #34d399;
+            --accent-500: #10b981;
+            --accent-600: #059669;
+            --accent-700: #047857;
+            --accent-900: #064e3b;
+            --accent-950: #022c22;
+            --accent-rgb: 5, 150, 105;
+        }
+
+        [data-palette="amber"] {
+            --accent-50: #fffbeb;
+            --accent-100: #fef3c7;
+            --accent-400: #fbbf24;
+            --accent-500: #f59e0b;
+            --accent-600: #d97706;
+            --accent-700: #b45309;
+            --accent-900: #78350f;
+            --accent-950: #451a03;
+            --accent-rgb: 217, 119, 6;
+        }
+
+        [data-palette="violet"] {
+            --accent-50: #f5f3ff;
+            --accent-100: #ede9fe;
+            --accent-400: #a78bfa;
+            --accent-500: #8b5cf6;
+            --accent-600: #7c3aed;
+            --accent-700: #6d28d9;
+            --accent-900: #4c1d95;
+            --accent-950: #2e1065;
+            --accent-rgb: 124, 58, 237;
+        }
+
+        /* Dynamic Accent Utility Classes */
+        .bg-accent { background-color: var(--accent-600) !important; }
+        .hover\:bg-accent-dark:hover { background-color: var(--accent-700) !important; }
+        .bg-accent-soft { background-color: var(--accent-50) !important; }
+        .dark .bg-accent-soft { background-color: rgba(var(--accent-rgb), 0.15) !important; }
+        .text-accent { color: var(--accent-600) !important; }
+        .dark .text-accent { color: var(--accent-400) !important; }
+        .border-accent { border-color: var(--accent-600) !important; }
+        .dark .border-accent { border-color: var(--accent-500) !important; }
+        .border-accent-soft { border-color: var(--accent-100) !important; }
+        .dark .border-accent-soft { border-color: rgba(var(--accent-rgb), 0.35) !important; }
+        .shadow-accent { box-shadow: 0 10px 25px -5px rgba(var(--accent-rgb), 0.28) !important; }
+
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* Hide Scrollbar for Horizontal Carousels */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Subtle grid background pattern for tech/network aesthetic */
+        .bg-tech-grid {
+            position: relative;
+            background-size: 44px 44px;
+            background-image: 
+                radial-gradient(circle at 12% 18%, rgba(var(--accent-rgb), 0.14), transparent 38%),
+                radial-gradient(circle at 88% 28%, rgba(var(--accent-rgb), 0.10), transparent 40%),
+                radial-gradient(circle at 52% 88%, rgba(var(--accent-rgb), 0.08), transparent 46%),
+                radial-gradient(circle at 1px 1px, rgba(100, 116, 139, 0.14) 1px, transparent 0);
+        }
+        .dark .bg-tech-grid {
+            background-image: 
+                radial-gradient(circle at 12% 18%, rgba(var(--accent-rgb), 0.18), transparent 40%),
+                radial-gradient(circle at 88% 28%, rgba(var(--accent-rgb), 0.12), transparent 42%),
+                radial-gradient(circle at 52% 88%, rgba(var(--accent-rgb), 0.10), transparent 48%),
+                radial-gradient(circle at 1px 1px, rgba(var(--accent-rgb), 0.14) 1px, transparent 0);
+        }
+
+        /* Soft layered atmospheric depth without visual clutter */
+        .bg-tech-grid::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            background:
+                linear-gradient(135deg, rgba(var(--accent-rgb), 0.04) 0%, transparent 45%),
+                radial-gradient(circle at 80% 75%, rgba(15, 23, 42, 0.03), transparent 55%);
+        }
+        .dark .bg-tech-grid::before {
+            background:
+                linear-gradient(135deg, rgba(var(--accent-rgb), 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, transparent 55%, rgba(2, 6, 23, 0.45) 100%);
+        }
+
+        /* Modal Backdrop Animation */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.45); }
+            50% { box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0); }
+        }
+        .slot-active-pulse {
+            animation: pulseGlow 1.6s infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-[#e7ecf2] text-slate-800 dark:bg-slate-950 dark:text-slate-100 bg-tech-grid selection:bg-sky-600 selection:text-white">
+
+    <!-- ================= 1. NAVIGASI ATAS (NAVBAR) ================= -->
+    <header class="sticky top-0 z-40 w-full bg-[#eef2f6]/90 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-300/80 dark:border-slate-800/80 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            
+            <!-- Brand / Nama -->
+            <a href="#hero" onclick="switchPageView('portfolio')" class="flex items-center gap-3 group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-accent text-white flex items-center justify-center shadow-accent group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-server text-base"></i>
+                </div>
+                <div>
+                    <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white block leading-none">
+                        Christian Aditya
+                    </span>
+                    <span class="text-[11px] font-mono font-medium text-accent">
+                        IT & Network Portfolio
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu Links -->
+            <nav class="hidden lg:flex items-center gap-7">
+                <a href="#karya" onclick="switchPageView('portfolio')" class="text-sm font-semibold text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white transition-colors">Karya</a>
+                <a href="#tentang" onclick="switchPageView('portfolio')" class="text-sm font-semibold text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white transition-colors">Tentang</a>
+                <a href="#testimoni" onclick="switchPageView('portfolio')" class="text-sm font-semibold text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white transition-colors">Testimoni</a>
+                <button type="button" id="navGamePageBtn" onclick="switchPageView('game')" class="px-3.5 py-1.5 rounded-xl bg-accent-soft border border-accent-soft text-sm font-bold text-accent flex items-center gap-1.5 hover:opacity-90 transition-all">
+                    <i class="fa-solid fa-gamepad text-xs"></i>
+                    <span>Halaman Game IT</span>
+                </button>
+                <a href="#kontak" onclick="switchPageView('portfolio')" class="text-sm font-semibold text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white transition-colors">Kontak</a>
+            </nav>
+
+            <!-- Action Controls: Palette Switcher, Theme Toggle & Mobile Hamburger -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                
+                <!-- Color Palette Selector -->
+                <div class="relative">
+                    <button id="paletteMenuBtn" onclick="togglePaletteMenu()" aria-label="Ubah Palet Warna" title="Ubah Palet Warna" class="h-10 px-2.5 sm:px-3 rounded-xl border border-slate-300 dark:border-slate-800 bg-[#f4f6f9] dark:bg-slate-900 flex items-center gap-1.5 text-slate-700 dark:text-slate-200 hover:border-slate-400 transition-all active:scale-95">
+                        <span id="currentPaletteDot" class="w-3.5 h-3.5 rounded-full bg-accent border border-white/50 shadow-sm"></span>
+                        <i class="fa-solid fa-palette text-xs text-slate-500 dark:text-slate-400"></i>
+                    </button>
+
+                    <!-- Palette Dropdown -->
+                    <div id="paletteDropdown" class="hidden absolute right-0 mt-2 w-48 p-2 rounded-2xl bg-[#f4f6f9] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 shadow-xl z-50 space-y-1">
+                        <p class="px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">Pilih Palet Warna</p>
+                        <button onclick="setPalette('sky')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">
+                            <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-sky-600"></span> Sky Tech</span>
+                            <i id="check-sky" class="fa-solid fa-check text-sky-600 text-[10px]"></i>
+                        </button>
+                        <button onclick="setPalette('emerald')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">
+                            <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-emerald-600"></span> Emerald Matrix</span>
+                            <i id="check-emerald" class="hidden fa-solid fa-check text-emerald-600 text-[10px]"></i>
+                        </button>
+                        <button onclick="setPalette('amber')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">
+                            <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-600"></span> Amber Hardware</span>
+                            <i id="check-amber" class="hidden fa-solid fa-check text-amber-600 text-[10px]"></i>
+                        </button>
+                        <button onclick="setPalette('violet')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200">
+                            <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-violet-600"></span> Violet Cyber</span>
+                            <i id="check-violet" class="hidden fa-solid fa-check text-violet-600 text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Light/Dark Toggle -->
+                <button id="themeToggleBtn" onclick="toggleTheme()" aria-label="Ganti Tema Terang atau Gelap" class="w-10 h-10 rounded-xl border border-slate-300 dark:border-slate-800 bg-[#f4f6f9] dark:bg-slate-900 flex items-center justify-center text-slate-700 dark:text-amber-400 hover:border-slate-400 transition-all active:scale-95">
+                    <i id="themeIcon" class="fa-solid fa-moon text-base"></i>
+                </button>
+
+                <a href="https://wa.me/6289653184453" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition-all active:scale-95">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>WhatsApp</span>
+                </a>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Buka Menu Navigasi" class="lg:hidden w-10 h-10 rounded-xl border border-slate-300 dark:border-slate-800 bg-[#f4f6f9] dark:bg-slate-900 flex items-center justify-center text-slate-700 dark:text-slate-200 active:scale-95">
+                    <i id="mobileMenuIcon" class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-300 dark:border-slate-800 bg-[#eef2f6] dark:bg-slate-950 px-4 pt-3 pb-5 space-y-1.5 shadow-xl">
+            <a href="#karya" onclick="switchPageView('portfolio'); closeMobileMenu();" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-900">
+                <i class="fa-solid fa-folder-open w-5 text-accent"></i> Karya & Studi Kasus
+            </a>
+            <a href="#tentang" onclick="switchPageView('portfolio'); closeMobileMenu();" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-900">
+                <i class="fa-solid fa-user-gear w-5 text-accent"></i> Tentang Saya
+            </a>
+            <a href="#testimoni" onclick="switchPageView('portfolio'); closeMobileMenu();" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-900">
+                <i class="fa-solid fa-comments w-5 text-accent"></i> Testimoni
+            </a>
+            <button type="button" onclick="switchPageView('game'); closeMobileMenu();" class="w-full text-left block px-4 py-2.5 rounded-xl text-sm font-bold text-accent bg-accent-soft">
+                <i class="fa-solid fa-gamepad w-5"></i> Halaman Game IT (Simulator)
+            </button>
+            <a href="#kontak" onclick="switchPageView('portfolio'); closeMobileMenu();" class="block px-4 py-2.5 rounded-xl text-sm font-semibold bg-accent text-white text-center mt-2">
+                Hubungi Saya
+            </a>
+        </div>
+    </header>
+
+    <!-- ================= PAGE VIEW 1: MAIN PORTFOLIO ================= -->
+    <main id="portfolioPageView">
+        <!-- ================= 2. BAGIAN PEMBUKA (HERO SECTION) ================= -->
+        <section id="hero" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-16 sm:pb-20">
+            <div class="max-w-3xl space-y-5">
+                <!-- Availability Badge -->
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#f4f6f9] dark:bg-slate-900 border border-slate-300/90 dark:border-slate-800 text-accent text-xs sm:text-sm font-semibold shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Teknik Komputer & Jaringan (TKJ) • Banten, Indonesia</span>
+                </div>
+
+                <!-- Main Headline: Nama & Spesialisasi -->
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+                    Christian Aditya Wardana
+                </h1>
+                
+                <p class="text-lg sm:text-2xl font-bold text-accent leading-snug">
+                    Spesialis Computing Hardware & Network Software (Winbox MikroTik)
+                </p>
+
+                <!-- Value Proposition -->
+                <p class="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed max-w-2xl">
+                    Membangun, merawat, dan mengoptimalkan infrastruktur jaringan lokal maupun perangkat keras komputer agar berjalan stabil, aman, dan efisien untuk mendukung produktivitas harian Anda.
+                </p>
+
+                <!-- Primary Call to Actions -->
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                    <a href="#karya" class="px-6 py-3.5 rounded-xl bg-accent hover:bg-accent-dark text-white font-bold text-sm sm:text-base shadow-accent flex items-center justify-center gap-2.5 transition-all active:scale-95">
+                        <span>Lihat Karya</span>
+                        <i class="fa-solid fa-arrow-down text-xs"></i>
+                    </a>
+                    <button type="button" onclick="switchPageView('game')" class="px-6 py-3.5 rounded-xl bg-[#f4f6f9] dark:bg-slate-900 hover:bg-white dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-sm transition-all active:scale-95">
+                        <i class="fa-solid fa-gamepad text-accent"></i>
+                        <span>Buka Halaman Game IT</span>
+                    </button>
+                </div>
+
+                <!-- Quick Highlight Metrics -->
+                <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slate-300/80 dark:border-slate-800/80">
+                    <div>
+                        <p class="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">5+</p>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">Bidang Proyek Teknis</p>
+                    </div>
+                    <div>
+                        <p class="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">MikroTik</p>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">Konfigurasi Winbox & LAN</p>
+                    </div>
+                    <div>
+                        <p class="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">100%</p>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">Teliti Diagnosa Hardware</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 3. GALERI KARYA & STUDI KASUS (HORIZONTAL SWIPE CAROUSEL) ================= -->
+        <section id="karya" class="py-14 sm:py-20 bg-[#dfe5ed]/70 dark:bg-slate-900/50 border-y border-slate-300/80 dark:border-slate-800/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Header + Carousel Arrows -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div class="max-w-2xl space-y-2">
+                        <span class="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-accent">
+                            Featured Work & Case Studies
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                            Karya & Pengalaman Pengerjaan
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+                            Geser ke samping untuk melihat 5 proyek utama, lalu klik kartu untuk membaca studi kasusnya.
+                        </p>
+                    </div>
+
+                    <!-- Horizontal Scroll Controls -->
+                    <div class="flex items-center gap-2 shrink-0 self-end">
+                        <button onclick="scrollCarousel('projectsGrid', -360)" aria-label="Geser Kiri" class="w-10 h-10 rounded-xl bg-[#f4f6f9] dark:bg-slate-800 border border-slate-300/80 dark:border-slate-700 hover:bg-accent hover:text-white text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors active:scale-95">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button onclick="scrollCarousel('projectsGrid', 360)" aria-label="Geser Kanan" class="w-10 h-10 rounded-xl bg-[#f4f6f9] dark:bg-slate-800 border border-slate-300/80 dark:border-slate-700 hover:bg-accent hover:text-white text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors active:scale-95">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Horizontal Swipeable Cards Container -->
+                <div id="projectsGrid" class="flex overflow-x-auto snap-x snap-mandatory gap-5 sm:gap-6 pb-4 no-scrollbar scroll-smooth">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 4. TENTANG SAYA (COMPACT SIDE-BY-SIDE) ================= -->
+        <section id="tentang" class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                
+                <!-- Left Column: Narrative Bio -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="space-y-2">
+                        <span class="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-accent">
+                            Tentang Saya
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                            Halo, saya Christian Aditya Wardana
+                        </h2>
+                    </div>
+
+                    <div class="space-y-3.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <p>
+                            Saya adalah lulusan/siswa jurusan <strong class="text-slate-900 dark:text-white font-semibold">Teknik Komputer dan Jaringan (TKJ)</strong> yang memiliki ketertarikan kuat di bidang infrastruktur jaringan, administrasi sistem, dan dukungan teknis IT (IT Support).
+                        </p>
+                        <p>
+                            Selama menempuh pendidikan di bidang IT, saya terbiasa menangani berbagai kebutuhan teknis mulai dari merakit dan melakukan troubleshooting perangkat keras (hardware), instalasi sistem operasi, hingga konfigurasi jaringan lokal maupun nirkabel. Bagi saya, teknologi harus berjalan stabil dan efisien agar dapat mendukung produktivitas penggunanya.
+                        </p>
+                        <p>
+                            Saya senang mempelajari teknologi baru, terbiasa bekerja secara teliti saat mendiagnosis masalah teknis, dan siap berkontribusi dalam tim maupun secara mandiri untuk menjaga keandalan sistem IT.
+                        </p>
+                    </div>
+
+                    <!-- Education / Location Info Box -->
+                    <div class="p-4 rounded-2xl bg-[#f4f6f9] dark:bg-slate-900 border border-slate-300/90 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center text-base shrink-0">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase">Pendidikan</p>
+                                <p class="text-sm font-bold text-slate-900 dark:text-white">Teknik Komputer & Jaringan (TKJ)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 sm:border-l sm:border-slate-300 dark:sm:border-slate-800 sm:pl-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 flex items-center justify-center text-base shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase">Domisili</p>
+                                <p class="text-sm font-bold text-slate-900 dark:text-white">Kampung Babakan, Banten</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Hard Skills & Tools -->
+                <div class="lg:col-span-5 bg-[#f4f6f9] dark:bg-slate-900 p-5 sm:p-6 rounded-3xl border border-slate-300/90 dark:border-slate-800 shadow-sm space-y-4">
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-microchip text-accent"></i>
+                        <span>Keahlian Utama & Tools</span>
+                    </h3>
+
+                    <div class="space-y-3">
+                        <div class="p-3.5 rounded-2xl bg-[#e7ecf2] dark:bg-slate-950/70 border border-slate-300/80 dark:border-slate-800">
+                            <p class="text-[11px] font-mono font-bold text-accent uppercase mb-2">01. Hardware & PC Assembly</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#f4f6f9] dark:bg-slate-900 border border-slate-300 dark:border-slate-700">Rakit PC Full</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#f4f6f9] dark:bg-slate-900 border border-slate-300 dark:border-slate-700">Repasta & Thermal</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#f4f6f9] dark:bg-slate-900 border border-slate-300 dark:border-slate-700">Diagnosa Kerusakan</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-[#e7ecf2] dark:bg-slate-950/70 border border-slate-300/80 dark:border-slate-800">
+                            <p class="text-[11px] font-mono font-bold text-accent uppercase mb-2">02. Networking & Infrastruktur</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#f4f6f9] dark:bg-slate-900 border border-slate-300 dark:border-slate-700">Winbox MikroTik</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#f4f6f9] dark:bg-slate-900 border border-slate-300 dark:border-slate-700">Crimping RJ-45</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#f4f6f9] dark:bg-slate-900 border border-slate-300 dark:border-slate-700">Kabel Fiber/LAN</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#f4f6f9] dark:bg-slate-900 border border-slate-300 dark:border-slate-700">Router & AP</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-[#e7ecf2] dark:bg-slate-950/70 border border-slate-300/80 dark:border-slate-800">
+                            <p class="text-[11px] font-mono font-bold text-accent uppercase mb-2">03. Sistem Operasi & IT Support</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#f4f6f9] dark:bg-slate-900 border border-slate-300 dark:border-slate-700">Instalasi Windows/Linux</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#f4f6f9] dark:bg-slate-900 border border-slate-300 dark:border-slate-700">Troubleshooting Jaringan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= 5. BUKTI SOSIAL (HORIZONTAL TESTIMONI CAROUSEL) ================= -->
+        <section id="testimoni" class="py-14 sm:py-20 bg-[#dfe5ed]/70 dark:bg-slate-900/50 border-y border-slate-300/80 dark:border-slate-800/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div class="max-w-2xl space-y-2">
+                        <span class="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-accent">
+                            Social Proof & Ulasan
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                            Testimoni Rekan & Pengguna
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+                            Geser ke samping untuk membaca pengalaman rekan-rekan yang pernah dibantu dalam urusan komputer dan jaringan.
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0 self-end">
+                        <button onclick="scrollCarousel('testimoniSlider', -350)" aria-label="Testimoni Sebelumnya" class="w-10 h-10 rounded-xl bg-[#f4f6f9] dark:bg-slate-800 border border-slate-300/80 dark:border-slate-700 hover:bg-accent hover:text-white text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors active:scale-95">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button onclick="scrollCarousel('testimoniSlider', 350)" aria-label="Testimoni Berikutnya" class="w-10 h-10 rounded-xl bg-[#f4f6f9] dark:bg-slate-800 border border-slate-300/80 dark:border-slate-700 hover:bg-accent hover:text-white text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors active:scale-95">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Horizontal Swipeable Testimonial Cards -->
+                <div id="testimoniSlider" class="flex overflow-x-auto snap-x snap-mandatory gap-5 sm:gap-6 pb-4 no-scrollbar scroll-smooth">
+                    
+                    <!-- Testimoni 1: Yehezkiel Juan (Teman Sekolah) -->
+                    <div class="snap-start shrink-0 w-[85vw] sm:w-[370px] p-6 rounded-3xl bg-[#f4f6f9] dark:bg-slate-900 border border-slate-300/90 dark:border-slate-800 flex flex-col justify-between space-y-5 shadow-sm">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between text-amber-500 text-sm">
+                                <div class="flex gap-1">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <i class="fa-solid fa-quote-right text-xl text-slate-300 dark:text-slate-700"></i>
+                            </div>
+                            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                                "Christian kalau urusan jaringan dan komputer bisa dipercaya, walau kadang agak lama tapi bisa dikompromi dengan hasil yang dia kerjakan. Ketika saya ada kendala pada laptop, Chris siap membantu tanpa pamrih."
+                            </p>
+                        </div>
+                        <div class="pt-3.5 border-t border-slate-300/80 dark:border-slate-800 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-accent text-white font-bold text-sm flex items-center justify-center shrink-0">
+                                YJ
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-900 dark:text-white">Yehezkiel Juan</h4>
+                                <p class="text-xs font-medium text-accent">Teman Sekolah</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimoni 2: Putra Y (Teman Sekolah dan Teman Gereja) -->
+                    <div class="snap-start shrink-0 w-[85vw] sm:w-[370px] p-6 rounded-3xl bg-[#f4f6f9] dark:bg-slate-900 border border-slate-300/90 dark:border-slate-800 flex flex-col justify-between space-y-5 shadow-sm">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between text-amber-500 text-sm">
+                                <div class="flex gap-1">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <i class="fa-solid fa-quote-right text-xl text-slate-300 dark:text-slate-700"></i>
+                            </div>
+                            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                                "Adit anak TKJ yang saya percaya untuk mengatasi urusan jaringan maupun komputer. Walau memang teliti sehingga agak lama dalam pengerjaan, hasilnya memuaskan—seperti salah satu contohnya dia repasta laptop dan diagnosa ada apa dengan laptop saya."
+                            </p>
+                        </div>
+                        <div class="pt-3.5 border-t border-slate-300/80 dark:border-slate-800 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-blue-600 text-white font-bold text-sm flex items-center justify-center shrink-0">
+                                PY
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-900 dark:text-white">Putra Y</h4>
+                                <p class="text-xs font-medium text-accent">Teman Sekolah & Teman Gereja</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimoni 3: Reivan M (Teman Sekolah) -->
+                    <div class="snap-start shrink-0 w-[85vw] sm:w-[370px] p-6 rounded-3xl bg-[#f4f6f9] dark:bg-slate-900 border border-slate-300/90 dark:border-slate-800 flex flex-col justify-between space-y-5 shadow-sm">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between text-amber-500 text-sm">
+                                <div class="flex gap-1">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <i class="fa-solid fa-quote-right text-xl text-slate-300 dark:text-slate-700"></i>
+                            </div>
+                            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                                "Selama berteman dengan Adit, dia itu paling asik kalau ngebahas seputar komputer. Walau kadang kalau ditanya ke arah software OS agak kaku, tapi kalau ke hardware dia jago berpendapat tentang komponen PC apa yang worth it dan pas untuk komputer saya."
+                            </p>
+                        </div>
+                        <div class="pt-3.5 border-t border-slate-300/80 dark:border-slate-800 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">
+                                RM
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-900 dark:text-white">Reivan M</h4>
+                                <p class="text-xs font-medium text-accent">Teman Sekolah</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 6. KONTAK & SOSIAL MEDIA ================= -->
+        <section id="kontak" class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            
+            <!-- Contact Information & Copy Email -->
+            <div class="lg:col-span-5 space-y-5">
+                <div class="space-y-2">
+                    <span class="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-accent">
+                        Hubungi Saya
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                        Diskusikan Kebutuhan IT & Jaringan Anda
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                        Membutuhkan bantuan untuk merakit PC sesuai budget, memperbaiki komputer/laptop, atau pemasangan jaringan LAN dan konfigurasi MikroTik? Hubungi saya langsung melalui WhatsApp atau Email.
+                    </p>
+                </div>
+
+                <!-- WhatsApp Direct Card -->
+                <a href="https://wa.me/6289653184453" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-between shadow-md transition-all active:scale-[0.99]">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-100 block">Chat WhatsApp Langsung</span>
+                            <span class="text-base font-mono font-bold">0896-5318-4453</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-sm text-emerald-100"></i>
+                </a>
+
+                <!-- Easy Copy Email Card -->
+                <div class="p-4 rounded-2xl bg-[#f4f6f9] dark:bg-slate-900 border border-slate-300/90 dark:border-slate-800 space-y-1.5">
+                    <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Alamat Email Langsung</span>
+                    <div class="flex items-center justify-between gap-2">
+                        <code id="emailText" class="text-xs sm:text-sm font-mono font-bold text-slate-900 dark:text-white truncate">
+                            iyanwashere4@gmail.com
+                        </code>
+                        <button onclick="copyEmailAddress()" class="px-3.5 py-2 rounded-xl bg-[#e7ecf2] hover:bg-accent hover:text-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 active:scale-95">
+                            <i id="copyIcon" class="fa-regular fa-copy"></i>
+                            <span id="copyBtnText">Salin</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Social & Professional Links (GitHub & Instagram Only) -->
+                <div class="flex items-center gap-3">
+                    <a href="https://github.com/IanSArt" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="px-4 py-2.5 rounded-xl bg-[#f4f6f9] dark:bg-slate-900 border border-slate-300/90 dark:border-slate-800 hover:border-accent text-slate-700 dark:text-slate-300 hover:text-accent flex items-center gap-2 text-sm font-semibold transition-all">
+                        <i class="fa-brands fa-github text-base"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://www.instagram.com/aditwrdn02/?hl=af" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="px-4 py-2.5 rounded-xl bg-[#f4f6f9] dark:bg-slate-900 border border-slate-300/90 dark:border-slate-800 hover:border-accent text-slate-700 dark:text-slate-300 hover:text-accent flex items-center gap-2 text-sm font-semibold transition-all">
+                        <i class="fa-brands fa-instagram text-base"></i>
+                        <span>Instagram</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Short Message Form (Directs to WhatsApp / Logs Confirmation) -->
+            <div class="lg:col-span-7 bg-[#f4f6f9] dark:bg-slate-900 p-6 sm:p-7 rounded-3xl border border-slate-300/90 dark:border-slate-800 shadow-sm">
+                <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="senderName" class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nama Anda</label>
+                            <input type="text" id="senderName" required placeholder="Masukkan nama lengkap" class="w-full px-4 py-2.5 rounded-xl bg-[#e7ecf2] dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-accent transition-colors">
+                        </div>
+                        <div>
+                            <label for="serviceTopic" class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Kebutuhan Teknis</label>
+                            <select id="serviceTopic" class="w-full px-4 py-2.5 rounded-xl bg-[#e7ecf2] dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-accent transition-colors">
+                                <option value="Rakit PC Full">Rakit Komputer (PC Full)</option>
+                                <option value="Perbaikan Jaringan / MikroTik">Perbaikan Jaringan / MikroTik Winbox</option>
+                                <option value="Pemasangan Kabel LAN / Fiber">Pemasangan Kabel LAN / Fiber</option>
+                                <option value="Servis / Diagnosa Laptop & PC">Servis / Repasta Laptop & PC</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="senderMessage" class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Detail Pesan atau Kendala</label>
+                        <textarea id="senderMessage" rows="3" required placeholder="Ceritakan spesifikasi PC yang diinginkan atau kendala jaringan/laptop..." class="w-full px-4 py-2.5 rounded-xl bg-[#e7ecf2] dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-accent transition-colors"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-accent hover:bg-accent-dark text-white font-bold text-sm shadow-accent flex items-center justify-center gap-2 transition-all active:scale-95">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Kirim Pesan via WhatsApp</span>
+                    </button>
+
+                    <div id="formFeedback" class="hidden p-3.5 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-300 text-xs sm:text-sm font-medium flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400"></i>
+                        <span id="formFeedbackText"></span>
+                    </div>
+                </form>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- ================= PAGE VIEW 2: DEDICATED IT LAB MINI-GAMES PAGE ================= -->
+    <section id="gamePageView" class="hidden min-h-[calc(100vh-140px)] max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <!-- Back to Portfolio Breadcrumb -->
+        <div class="mb-6">
+            <button type="button" onclick="switchPageView('portfolio')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#f4f6f9] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:border-accent hover:text-accent transition-all active:scale-95">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Kembali ke Portofolio Utama</span>
+            </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div class="max-w-2xl space-y-2">
+                <span class="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-accent">
+                    Interactive IT Lab & Mini-Games
+                </span>
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                    Simulasi Perakitan PC & Kabel LAN
+                </h1>
+                <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+                    Halaman khusus simulasi interaktif TKJ. Uji keterampilan merakit komponen komputer serta pengurutan warna kabel UTP RJ-45.
+                </p>
+            </div>
+
+            <!-- Game Mode Switcher Tabs -->
+            <div class="inline-flex p-1.5 rounded-2xl bg-[#dfe5ed] dark:bg-slate-900 border border-slate-300 dark:border-slate-800 self-start sm:self-end">
+                <button id="tabBtnPC" onclick="switchGameTab('pc')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-accent text-white shadow-sm transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-microchip"></i>
+                    <span>Rakit PC</span>
+                </button>
+                <button id="tabBtnLAN" onclick="switchGameTab('lan')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-network-wired"></i>
+                    <span>Crimping LAN</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- GAME 1: PC ASSEMBLY SIMULATOR -->
+        <div id="gamePanelPC" class="bg-[#f4f6f9] dark:bg-slate-900 rounded-3xl border border-slate-300/90 dark:border-slate-800 p-5 sm:p-8 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-300 dark:border-slate-800">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Simulasi Rakit Komputer (Drag & Drop / Klik)</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Seret atau klik komponen dari kotak tray menuju slot target yang menyala di motherboard.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="pcProgressBadge" class="px-3 py-1.5 rounded-xl bg-accent-soft text-accent font-mono text-xs font-bold">
+                        Progress: 0 / 6 Part
+                    </span>
+                    <button onclick="resetPCGame()" class="px-3.5 py-1.5 rounded-xl bg-[#e7ecf2] dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> Reset
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Hardware Tray -->
+                <div class="lg:col-span-5 space-y-3">
+                    <p class="text-xs font-mono font-bold uppercase text-slate-600 dark:text-slate-400">1. Kotak Komponen Hardware</p>
+                    <div id="pcPartsTray" class="grid grid-cols-2 gap-2.5">
+                        <!-- Rendered by JS -->
+                    </div>
+                    <div id="pcStatusMsg" class="p-3.5 rounded-xl bg-[#e7ecf2] dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 font-medium">
+                        Pilih atau seret komponen pertama (<strong class="text-accent">Processor CPU</strong>) ke soket LGA pada motherboard.
+                    </div>
+                </div>
+
+                <!-- Motherboard / Case Blueprint -->
+                <div class="lg:col-span-7 bg-slate-950 rounded-2xl p-5 border border-slate-800 text-slate-200 space-y-4">
+                    <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                        <span>ATX MOTHERBOARD & CHASSIS BAY</span>
+                        <span id="biosBootIndicator" class="px-2.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400">POWER: STANDBY</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <!-- Slot 1: CPU -->
+                        <div id="slot-cpu" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'cpu')" onclick="handleSlotClick('cpu')" class="p-3.5 rounded-xl border-2 border-dashed border-slate-700 bg-slate-900/70 min-h-[88px] flex flex-col items-center justify-center text-center cursor-pointer transition-all">
+                            <i class="fa-solid fa-microchip text-slate-600 text-lg mb-1"></i>
+                            <span class="text-[11px] font-mono font-bold text-slate-400">SOCKET CPU</span>
+                        </div>
+
+                        <!-- Slot 2: Cooler -->
+                        <div id="slot-cooler" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'cooler')" onclick="handleSlotClick('cooler')" class="p-3.5 rounded-xl border-2 border-dashed border-slate-700 bg-slate-900/70 min-h-[88px] flex flex-col items-center justify-center text-center cursor-pointer transition-all">
+                            <i class="fa-solid fa-fan text-slate-600 text-lg mb-1"></i>
+                            <span class="text-[11px] font-mono font-bold text-slate-400">CPU COOLER</span>
+                        </div>
+
+                        <!-- Slot 3: RAM -->
+                        <div id="slot-ram" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'ram')" onclick="handleSlotClick('ram')" class="p-3.5 rounded-xl border-2 border-dashed border-slate-700 bg-slate-900/70 min-h-[88px] flex flex-col items-center justify-center text-center cursor-pointer transition-all">
+                            <i class="fa-solid fa-memory text-slate-600 text-lg mb-1"></i>
+                            <span class="text-[11px] font-mono font-bold text-slate-400">DIMM RAM</span>
+                        </div>
+
+                        <!-- Slot 4: SSD -->
+                        <div id="slot-ssd" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'ssd')" onclick="handleSlotClick('ssd')" class="p-3.5 rounded-xl border-2 border-dashed border-slate-700 bg-slate-900/70 min-h-[88px] flex flex-col items-center justify-center text-center cursor-pointer transition-all">
+                            <i class="fa-solid fa-hard-drive text-slate-600 text-lg mb-1"></i>
+                            <span class="text-[11px] font-mono font-bold text-slate-400">M.2 NVMe SSD</span>
+                        </div>
+
+                        <!-- Slot 5: GPU -->
+                        <div id="slot-gpu" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'gpu')" onclick="handleSlotClick('gpu')" class="p-3.5 rounded-xl border-2 border-dashed border-slate-700 bg-slate-900/70 min-h-[88px] flex flex-col items-center justify-center text-center cursor-pointer transition-all">
+                            <i class="fa-solid fa-tv text-slate-600 text-lg mb-1"></i>
+                            <span class="text-[11px] font-mono font-bold text-slate-400">PCIe x16 GPU</span>
+                        </div>
+
+                        <!-- Slot 6: PSU -->
+                        <div id="slot-psu" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'psu')" onclick="handleSlotClick('psu')" class="p-3.5 rounded-xl border-2 border-dashed border-slate-700 bg-slate-900/70 min-h-[88px] flex flex-col items-center justify-center text-center cursor-pointer transition-all">
+                            <i class="fa-solid fa-plug text-slate-600 text-lg mb-1"></i>
+                            <span class="text-[11px] font-mono font-bold text-slate-400">ATX PSU 24-PIN</span>
+                        </div>
+                    </div>
+
+                    <!-- BIOS Boot Success Banner -->
+                    <div id="pcBootSuccess" class="hidden p-4 rounded-xl bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 text-xs font-mono space-y-1">
+                        <p class="font-bold text-emerald-400 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check"></i> POST BIOS SUCCESS — SYSTEM BOOTING!
+                        </p>
+                        <p>CPU Temp: 36°C | RAM: Dual Channel Active | NVMe Boot Drive: OK</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GAME 2: LAN CABLE CRIMPING & TESTER SIMULATOR -->
+        <div id="gamePanelLAN" class="hidden bg-[#f4f6f9] dark:bg-slate-900 rounded-3xl border border-slate-300/90 dark:border-slate-800 p-5 sm:p-8 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-300 dark:border-slate-800">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Simulasi Crimping Kabel UTP RJ-45</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Susun 8 urutan warna kabel sesuai standar, klik Crimp RJ-45, lalu uji menggunakan LAN Tester.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <select id="lanStandardSelect" onchange="resetLANGame()" class="px-3 py-1.5 rounded-xl bg-[#e7ecf2] dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200">
+                        <option value="T568B">Standar T-568B</option>
+                        <option value="T568A">Standar T-568A</option>
+                    </select>
+                    <button onclick="resetLANGame()" class="px-3.5 py-1.5 rounded-xl bg-[#e7ecf2] dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200">
+                        <i class="fa-solid fa-shuffle mr-1"></i> Acak Ulang
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- 8 Wire Slots -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
+                        <span>Klik 2 pin untuk menukar posisi kabel, atau pilih pin lalu ubah warnanya:</span>
+                    </div>
+
+                    <div id="lanWiresGrid" class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+                        <!-- Rendered via JS -->
+                    </div>
+
+                    <!-- Manual Color Palette Picker for Selected Pin -->
+                    <div class="p-3.5 rounded-2xl bg-[#e7ecf2] dark:bg-slate-950 border border-slate-300 dark:border-slate-800 space-y-2">
+                        <p class="text-[11px] font-mono font-bold text-slate-600 dark:text-slate-400">
+                            UBAH WARNA PIN TERPILIH (<span id="selectedPinLabel" class="text-accent">Pin 1</span>):
+                        </p>
+                        <div id="wireColorPalette" class="flex flex-wrap gap-1.5">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="crimpAndTestLAN()" class="px-5 py-3 rounded-xl bg-accent hover:bg-accent-dark text-white text-xs sm:text-sm font-bold shadow-accent flex items-center gap-2 transition-all active:scale-95">
+                            <i class="fa-solid fa-pliers"></i>
+                            <span>Crimp RJ-45 & Uji LAN Tester</span>
+                        </button>
+                        <button onclick="toggleWiringHint()" class="px-4 py-3 rounded-xl bg-[#e7ecf2] dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold hover:opacity-90">
+                            <i class="fa-regular fa-lightbulb mr-1 text-amber-500"></i> Lihat Urutan Benar
+                        </button>
+                    </div>
+
+                    <div id="lanHintBox" class="hidden p-3.5 rounded-xl bg-amber-100/80 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-xs text-amber-950 dark:text-amber-200">
+                        <!-- Hint text -->
+                    </div>
+                </div>
+
+                <!-- LAN Tester LED Device -->
+                <div class="lg:col-span-5 bg-slate-950 rounded-2xl p-5 border border-slate-800 text-slate-200 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono font-bold text-slate-400">DIGITAL LAN TESTER</span>
+                        <span id="lanTesterBadge" class="px-2.5 py-0.5 rounded bg-slate-900 text-slate-400 font-mono text-[11px]">READY</span>
+                    </div>
+
+                    <div id="lanLedsContainer" class="grid grid-cols-4 gap-2.5">
+                        <!-- 8 LEDs rendered via JS -->
+                    </div>
+
+                    <div id="lanResultMsg" class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                        Susun ke-8 warna kabel dengan tepat, lalu tekan tombol <strong>Crimp RJ-45 & Uji LAN Tester</strong> untuk mengecek konektivitas setiap pin.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-300/80 dark:border-slate-800 bg-[#eef2f6] dark:bg-slate-950 py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            <p class="font-semibold text-slate-800 dark:text-slate-200">
+                Christian Aditya Wardana — IT Support & Network Technician
+            </p>
+            <p>&copy; 2026 Portofolio TKJ. Kampung Babakan, Banten.</p>
+        </div>
+    </footer>
+
+    <!-- ================= CASE STUDY DETAIL MODAL ================= -->
+    <div id="caseStudyModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto" onclick="closeModalOnBackdrop(event)">
+        <div class="modal-animate bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl my-auto">
+            
+            <!-- Modal Image Header -->
+            <div class="relative h-48 sm:h-60 bg-slate-800">
+                <img id="modalImage" src="" alt="Preview Proyek" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x400/0f172a/38bdf8?text=Dokumentasi+Proyek+IT'">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
+                
+                <button onclick="closeCaseModal()" aria-label="Tutup Detail Studi Kasus" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-950/70 hover:bg-slate-900 text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+
+                <div class="absolute bottom-4 left-6 right-6">
+                    <span id="modalRole" class="inline-block px-3 py-1 rounded-lg bg-accent text-white text-xs font-bold mb-2">
+                        Peran Teknis
+                    </span>
+                    <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-white leading-tight">
+                        Judul Proyek
+                    </h3>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-7 space-y-4 max-h-[65vh] overflow-y-auto">
+                <div id="modalTags" class="flex flex-wrap gap-2"></div>
+
+                <div class="space-y-3.5 text-sm">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
+                        <h4 class="font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-1">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
+                            <span>1. Masalah & Kebutuhan</span>
+                        </h4>
+                        <p id="modalProblem" class="text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
+                        <h4 class="font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-1">
+                            <i class="fa-solid fa-gears text-accent"></i>
+                            <span>2. Proses Kerja & Diagnosa</span>
+                        </h4>
+                        <p id="modalProcess" class="text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
+                        <h4 class="font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-1">
+                            <i class="fa-solid fa-wrench text-accent"></i>
+                            <span>3. Solusi Teknis yang Diterapkan</span>
+                        </h4>
+                        <p id="modalSolution" class="text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60">
+                        <h4 class="font-bold text-emerald-900 dark:text-emerald-300 flex items-center gap-2 mb-1">
+                            <i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400"></i>
+                            <span>4. Hasil & Metrik Pengerjaan</span>
+                        </h4>
+                        <p id="modalResult" class="text-emerald-800 dark:text-emerald-200 leading-relaxed font-medium"></p>
+                    </div>
+                </div>
+
+                <div class="pt-3 flex items-center justify-between border-t border-slate-200 dark:border-slate-800">
+                    <a href="#kontak" onclick="closeCaseModal()" class="text-sm font-bold text-accent hover:underline flex items-center gap-1.5">
+                        <span>Konsultasi Proyek Serupa</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                    <button onclick="closeCaseModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs sm:text-sm font-bold hover:opacity-90">
+                        Tutup Detail
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================= 0. DEDICATED PAGE VIEW SWITCHER =================
+        function switchPageView(page) {
+            const portfolioView = document.getElementById('portfolioPageView');
+            const gameView = document.getElementById('gamePageView');
+            const navBtn = document.getElementById('navGamePageBtn');
+
+            if (page === 'game') {
+                portfolioView.classList.add('hidden');
+                gameView.classList.remove('hidden');
+                if (navBtn) {
+                    navBtn.className = "px-3.5 py-1.5 rounded-xl bg-accent text-white text-sm font-bold flex items-center gap-1.5 shadow-sm transition-all";
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                gameView.classList.add('hidden');
+                portfolioView.classList.remove('hidden');
+                if (navBtn) {
+                    navBtn.className = "px-3.5 py-1.5 rounded-xl bg-accent-soft border border-accent-soft text-sm font-bold text-accent flex items-center gap-1.5 hover:opacity-90 transition-all";
+                }
+            }
+        }
+
+        // ================= 1. HORIZONTAL CAROUSEL SCROLL =================
+        function scrollCarousel(containerId, offset) {
+            const el = document.getElementById(containerId);
+            if (el) {
+                el.scrollBy({ left: offset, behavior: 'smooth' });
+            }
+        }
+
+        // ================= 2. PALETTE & THEME SWITCHER =================
+        function setPalette(paletteName) {
+            document.documentElement.setAttribute('data-palette', paletteName);
+            localStorage.setItem('portfolioPalette', paletteName);
+
+            ['sky', 'emerald', 'amber', 'violet'].forEach(p => {
+                const checkIcon = document.getElementById('check-' + p);
+                if (checkIcon) {
+                    checkIcon.classList.toggle('hidden', p !== paletteName);
+                }
+            });
+            const dropdown = document.getElementById('paletteDropdown');
+            if (dropdown) dropdown.classList.add('hidden');
+        }
+
+        function togglePaletteMenu() {
+            const dropdown = document.getElementById('paletteDropdown');
+            if (dropdown) dropdown.classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const btn = document.getElementById('paletteMenuBtn');
+            const dropdown = document.getElementById('paletteDropdown');
+            if (btn && dropdown && !btn.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        function initTheme() {
+            const savedPalette = localStorage.getItem('portfolioPalette') || 'sky';
+            setPalette(savedPalette);
+
+            const savedTheme = localStorage.getItem('portfolioTheme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const icon = document.getElementById('themeIcon');
+
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.documentElement.classList.add('dark');
+                if (icon) icon.className = 'fa-solid fa-sun text-base';
+            } else {
+                document.documentElement.classList.remove('dark');
+                if (icon) icon.className = 'fa-solid fa-moon text-base';
+            }
+        }
+
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            const isDark = htmlEl.classList.toggle('dark');
+
+            localStorage.setItem('portfolioTheme', isDark ? 'dark' : 'light');
+            if (icon) {
+                icon.className = isDark ? 'fa-solid fa-sun text-base' : 'fa-solid fa-moon text-base';
+            }
+        }
+
+        // ================= 3. DATA 5 KARYA & STUDI KASUS (HORIZONTAL CARDS) =================
+        const projectsData = [
+            {
+                id: 1,
+                title: "Merakit Komputer Full (Custom PC Build)",
+                role: "PC Hardware Specialist",
+                image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/0f172a/38bdf8?text=Merakit+Komputer+Full",
+                summary: "Perakitan unit PC lengkap mulai dari pemilihan komponen yang worth-it sesuai budget, manajemen kabel, hingga instalasi OS & stress test.",
+                tags: ["Hardware Selection", "Cable Management", "BIOS Setup"],
+                problem: "Pengguna membutuhkan unit komputer dengan performa maksimal sesuai anggaran untuk kebutuhan produktivitas dan komputasi harian tanpa bottleneck komponen.",
+                process: "Melakukan analisis kompatibilitas part (Processor, Motherboard, RAM, PSU, dan Airflow Casing), merakit komponen secara teliti, serta merapikan jalur kabel di dalam casing.",
+                solution: "Mengaplikasikan thermal paste berkualitas, mengatur kurva kipas di BIOS, mengaktifkan profil XMP RAM, dan melakukan instalasi sistem operasi serta driver resmi.",
+                result: "Unit PC menyala stabil pada pengujian pertama (POST OK), suhu operasional tetap adem di bawah 65°C saat beban kerja tinggi."
+            },
+            {
+                id: 2,
+                title: "Memperbaiki Jaringan Rumah & MikroTik",
+                role: "Network Technician",
+                image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/0f172a/38bdf8?text=Perbaikan+Jaringan+Rumah",
+                summary: "Troubleshooting koneksi internet rumah yang sering putus, pembagian bandwidth merata via Winbox MikroTik, dan optimalisasi jangkauan Wi-Fi.",
+                tags: ["Winbox MikroTik", "Bandwidth Limit", "Access Point"],
+                problem: "Koneksi internet di rumah sering mengalami ping tinggi dan putus-putus saat banyak perangkat terhubung bersamaan, serta terdapat area blank spot sinyal.",
+                process: "Mengecek redaman modem ISP, menganalisis trafik jaringan melalui Winbox MikroTik, serta memetakan penempatan router dan Access Point.",
+                solution: "Melakukan konfigurasi limitasi bandwidth (Simple Queue) di Winbox agar trafik terbagi adil, mengganti channel Wi-Fi yang padat, dan mengatur ulang IP DHCP.",
+                result: "Koneksi internet kembali stabil tanpa lag, pembagian kecepatan antar pengguna berjalan seimbang, dan seluruh ruangan tercover sinyal Wi-Fi."
+            },
+            {
+                id: 3,
+                title: "Pemasangan Kabel LAN & Fiber Optic",
+                role: "Network Cabling Installer",
+                image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/0f172a/38bdf8?text=Pemasangan+Kabel+LAN+%26+Fiber",
+                summary: "Penarikan jalur kabel UTP Cat6 dan Fiber Optic antar ruangan dengan pelindung kabel rapi serta pengujian menggunakan LAN Tester.",
+                tags: ["UTP Cat6", "Fiber Optic", "Crimping RJ-45"],
+                problem: "Kebutuhan transmisi data berkecepatan tinggi dan stabil antar titik ruangan yang tidak memungkinkan jika hanya mengandalkan koneksi nirkabel.",
+                process: "Mengukur panjang jalur kabel, memasang pelindung ducting kabel di dinding, melakukan crimping konektor RJ-45 sesuai standar T-568B, serta menangani patch cord fiber.",
+                solution: "Menyusun urutan warna kabel secara presisi, memastikan jaket kabel terkunci kuat pada konektor, dan menguji setiap pin menggunakan LAN Tester.",
+                result: "Seluruh 8 pin indikator LAN Tester menyala berurutan (1–8 OK), kecepatan transfer mencapai 1 Gbps penuh tanpa packet loss."
+            },
+            {
+                id: 4,
+                title: "Pembuatan Infrastruktur Jaringan LAN",
+                role: "Network Administrator (TKJ)",
+                image: "https://images.unsplash.com/photo-1520869562399-e772f042e392?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/0f172a/38bdf8?text=Pembuatan+Jaringan+LAN",
+                summary: "Perancangan topologi jaringan lokal (LAN) terstruktur mulai dari router utama, switch hub, hingga pengalamatan IP Address untuk client.",
+                tags: ["Topologi LAN", "Switch Hub", "IP Addressing"],
+                problem: "Beberapa unit komputer perlu saling terhubung dalam satu jaringan lokal untuk berbagi akses internet, printer, dan pertukaran data secara cepat.",
+                process: "Merancang topologi Star menggunakan Router MikroTik dan Switch Hub, menentukan segmen IP Address statis/DHCP, serta menghubungkan seluruh workstation.",
+                solution: "Mengonfigurasi routing dasar, NAT, dan firewall di Winbox serta mengatur izin akses local sharing antar komputer dalam satu workgroup.",
+                result: "Seluruh client berhasil terhubung dalam satu jaringan lokal yang aman, proses transfer data antar PC berjalan lancar dan cepat."
+            },
+            {
+                id: 5,
+                title: "Memperbaiki Komputer & Laptop (Repasta)",
+                role: "IT Support & Repair Technician",
+                image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x500/0f172a/38bdf8?text=Perbaikan+Komputer+%26+Laptop",
+                summary: "Diagnosa kerusakan hardware/software laptop lemot atau overheat, pembersihan debu internal, penggantian thermal paste (repasta), dan optimasi sistem.",
+                tags: ["Diagnosa Hardware", "Repasta Laptop", "Thermal Cleaning"],
+                problem: "Laptop klien mengalami panas berlebih (overheat), kipas berisik, performa menurun drastis, atau gagal booting ke sistem operasi.",
+                process: "Membongkar casing laptop secara hati-hati, mengecek kondisi baterai, penyimpanan (SSD/HDD), RAM, serta membersihkan debu yang menyumbat heatsink.",
+                solution: "Membersihkan sisa thermal paste lama yang mengering, mengaplikasikan ulang thermal paste baru (repasta), membersihkan kipas, dan memperbaiki sistem operasi.",
+                result: "Suhu prosesor turun signifikan hingga 15–20°C lebih dingin, suara kipas kembali senyap, dan performa laptop kembali responsif."
+            }
+        ];
+
+        function renderProjects() {
+            const grid = document.getElementById('projectsGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            projectsData.forEach(project => {
+                const card = document.createElement('article');
+                card.onclick = () => openCaseModal(project.id);
+                card.className = "snap-start shrink-0 w-[85vw] sm:w-[360px] group cursor-pointer rounded-3xl bg-[#f4f6f9] dark:bg-slate-900 border border-slate-300/90 dark:border-slate-800 hover:border-accent overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between";
+
+                const tagsHtml = project.tags.map(tag => 
+                    `<span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#e7ecf2] dark:bg-slate-950 text-slate-700 dark:text-slate-300 border border-slate-300/80 dark:border-slate-800">${tag}</span>`
+                ).join('');
+
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-44 overflow-hidden bg-slate-800">
+                            <img src="${project.image}" alt="${project.title}" loading="lazy" onerror="this.src='${project.fallback}'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-3 left-4 px-2.5 py-1 rounded-lg bg-slate-950/85 backdrop-blur-sm text-accent font-mono text-[11px] font-semibold border border-white/10">
+                                ${project.role}
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-2.5">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-accent transition-colors leading-snug">
+                                ${project.title}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">
+                                ${project.summary}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-1 space-y-3.5">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${tagsHtml}
+                        </div>
+                        <div class="pt-3 border-t border-slate-300/80 dark:border-slate-800 flex items-center justify-between text-xs sm:text-sm font-bold text-accent">
+                            <span>Baca Studi Kasus</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openCaseModal(projectId) {
+            const project = projectsData.find(p => p.id === projectId);
+            if (!project) return;
+
+            document.getElementById('modalImage').src = project.image;
+            document.getElementById('modalRole').innerText = project.role;
+            document.getElementById('modalTitle').innerText = project.title;
+            document.getElementById('modalProblem').innerText = project.problem;
+            document.getElementById('modalProcess').innerText = project.process;
+            document.getElementById('modalSolution').innerText = project.solution;
+            document.getElementById('modalResult').innerText = project.result;
+
+            const tagsContainer = document.getElementById('modalTags');
+            tagsContainer.innerHTML = project.tags.map(tag => 
+                `<span class="px-3 py-1 rounded-lg text-xs font-semibold bg-accent-soft text-accent border border-accent-soft">${tag}</span>`
+            ).join('');
+
+            const modal = document.getElementById('caseStudyModal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCaseModal() {
+            const modal = document.getElementById('caseStudyModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOnBackdrop(e) {
+            if (e.target.id === 'caseStudyModal') closeCaseModal();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeCaseModal();
+        });
+
+        // ================= 4. GAME TAB SWITCHER =================
+        function switchGameTab(mode) {
+            const pcPanel = document.getElementById('gamePanelPC');
+            const lanPanel = document.getElementById('gamePanelLAN');
+            const btnPC = document.getElementById('tabBtnPC');
+            const btnLAN = document.getElementById('tabBtnLAN');
+
+            if (mode === 'pc') {
+                pcPanel.classList.remove('hidden');
+                lanPanel.classList.add('hidden');
+                btnPC.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-accent text-white shadow-sm transition-all flex items-center gap-2";
+                btnLAN.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all flex items-center gap-2";
+            } else {
+                lanPanel.classList.remove('hidden');
+                pcPanel.classList.add('hidden');
+                btnLAN.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-accent text-white shadow-sm transition-all flex items-center gap-2";
+                btnPC.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all flex items-center gap-2";
+            }
+        }
+
+        // ================= 5. MINI-GAME 1: PC ASSEMBLY =================
+        const pcPartsList = [
+            { id: 'cpu', name: 'Processor CPU', sub: 'LGA 1700 Core', icon: 'fa-microchip' },
+            { id: 'cooler', name: 'CPU Cooler', sub: 'Air Heatsink', icon: 'fa-fan' },
+            { id: 'ram', name: 'RAM DDR4 16GB', sub: 'Dual Channel', icon: 'fa-memory' },
+            { id: 'ssd', name: 'SSD NVMe 1TB', sub: 'Gen4 M.2', icon: 'fa-hard-drive' },
+            { id: 'gpu', name: 'VGA Card RTX', sub: 'PCIe x16 Slot', icon: 'fa-tv' },
+            { id: 'psu', name: 'Power Supply', sub: '650W 80+ Gold', icon: 'fa-plug' }
+        ];
+
+        let installedParts = [];
+        let selectedPartId = null;
+
+        function renderPCGame() {
+            const tray = document.getElementById('pcPartsTray');
+            if (!tray) return;
+            tray.innerHTML = '';
+
+            const nextPart = pcPartsList[installedParts.length];
+
+            pcPartsList.forEach(part => {
+                const isInstalled = installedParts.includes(part.id);
+                const isSelected = selectedPartId === part.id;
+
+                const item = document.createElement('div');
+                item.draggable = !isInstalled;
+                item.ondragstart = (e) => {
+                    e.dataTransfer.setData('text/plain', part.id);
+                    selectedPartId = part.id;
+                };
+                item.onclick = () => {
+                    if (!isInstalled) {
+                        selectedPartId = part.id;
+                        renderPCGame();
+                        installPCPart(part.id);
+                    }
+                };
+
+                item.className = `p-3 rounded-xl border text-left transition-all select-none ${
+                    isInstalled
+                        ? 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 opacity-60 cursor-default'
+                        : isSelected
+                            ? 'bg-accent-soft border-accent cursor-pointer scale-[1.02]'
+                            : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 hover:border-accent cursor-grab active:cursor-grabbing'
+                }`;
+
+                item.innerHTML = `
+                    <div class="flex items-center justify-between mb-1">
+                        <i class="fa-solid ${part.icon} ${isInstalled ? 'text-emerald-500' : 'text-accent'} text-sm"></i>
+                        ${isInstalled ? '<i class="fa-solid fa-check text-emerald-500 text-xs"></i>' : ''}
+                    </div>
+                    <p class="text-xs font-bold text-slate-900 dark:text-white leading-tight">${part.name}</p>
+                    <p class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${part.sub}</p>
+                `;
+                tray.appendChild(item);
+            });
+
+            // Highlight target slots
+            pcPartsList.forEach(part => {
+                const slotEl = document.getElementById('slot-' + part.id);
+                if (!slotEl) return;
+                const isDone = installedParts.includes(part.id);
+                const isNext = nextPart && nextPart.id === part.id;
+
+                if (isDone) {
+                    slotEl.className = "p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-950/50 min-h-[88px] flex flex-col items-center justify-center text-center transition-all";
+                    slotEl.innerHTML = `
+                        <i class="fa-solid ${part.icon} text-emerald-400 text-lg mb-1"></i>
+                        <span class="text-[11px] font-mono font-bold text-emerald-300">${part.name}</span>
+                        <span class="text-[9px] text-emerald-400">TERPASANG</span>
+                    `;
+                } else if (isNext) {
+                    slotEl.className = "p-3.5 rounded-xl border-2 border-dashed border-sky-400 bg-slate-900 min-h-[88px] flex flex-col items-center justify-center text-center cursor-pointer slot-active-pulse transition-all";
+                } else {
+                    slotEl.className = "p-3.5 rounded-xl border-2 border-dashed border-slate-700 bg-slate-900/70 min-h-[88px] flex flex-col items-center justify-center text-center cursor-pointer transition-all";
+                }
+            });
+
+            document.getElementById('pcProgressBadge').innerText = `Progress: ${installedParts.length} / 6 Part`;
+        }
+
+        function allowDrop(e) {
+            e.preventDefault();
+        }
+
+        function handleDrop(e, targetSlotId) {
+            e.preventDefault();
+            const draggedPartId = e.dataTransfer.getData('text/plain') || selectedPartId;
+            if (draggedPartId === targetSlotId) {
+                installPCPart(targetSlotId);
+            } else {
+                document.getElementById('pcStatusMsg').innerHTML = `<span class="text-rose-500 font-bold">Slot tidak cocok!</span> Pastikan komponen dipasang pada slot motherboard yang sesuai.`;
+            }
+        }
+
+        function handleSlotClick(targetSlotId) {
+            const nextPart = pcPartsList[installedParts.length];
+            if (!nextPart) return;
+            if (selectedPartId === targetSlotId || nextPart.id === targetSlotId) {
+                installPCPart(targetSlotId);
+            } else {
+                document.getElementById('pcStatusMsg').innerHTML = `Urutan berikutnya adalah memasang <strong class="text-accent">${nextPart.name}</strong> pada slot yang berkedip.`;
+            }
+        }
+
+        function installPCPart(partId) {
+            if (installedParts.includes(partId)) return;
+            const expectedPart = pcPartsList[installedParts.length];
+            const statusMsg = document.getElementById('pcStatusMsg');
+
+            if (partId !== expectedPart.id) {
+                statusMsg.innerHTML = `<span class="text-amber-500 font-bold">Urutan perakitan:</span> Pasang <strong>${expectedPart.name}</strong> terlebih dahulu agar tidak menghalangi jalur pemasangan.`;
+                return;
+            }
+
+            installedParts.push(partId);
+            selectedPartId = null;
+            renderPCGame();
+
+            if (installedParts.length === pcPartsList.length) {
+                statusMsg.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-bold">Selesai!</span> Seluruh komponen PC terpasang sempurna dan sistem berhasil booting.`;
+                document.getElementById('pcBootSuccess').classList.remove('hidden');
+                const indicator = document.getElementById('biosBootIndicator');
+                indicator.innerText = "POWER: ONLINE (POST OK)";
+                indicator.className = "px-2.5 py-0.5 rounded bg-emerald-950 border border-emerald-600 text-emerald-400 font-bold";
+            } else {
+                const next = pcPartsList[installedParts.length];
+                statusMsg.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-bold">Berhasil dipasang!</span> Berikutnya pasang <strong>${next.name}</strong>.`;
+            }
+        }
+
+        function resetPCGame() {
+            installedParts = [];
+            selectedPartId = null;
+            document.getElementById('pcBootSuccess').classList.add('hidden');
+            const indicator = document.getElementById('biosBootIndicator');
+            indicator.innerText = "POWER: STANDBY";
+            indicator.className = "px-2.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400";
+            document.getElementById('pcStatusMsg').innerHTML = `Pilih atau seret komponen pertama (<strong class="text-accent">Processor CPU</strong>) ke soket LGA pada motherboard.`;
+
+            // Restore default slot visuals
+            pcPartsList.forEach(part => {
+                const slotEl = document.getElementById('slot-' + part.id);
+                if (slotEl) {
+                    slotEl.innerHTML = `
+                        <i class="fa-solid ${part.icon} text-slate-600 text-lg mb-1"></i>
+                        <span class="text-[11px] font-mono font-bold text-slate-400">${part.name.toUpperCase()}</span>
+                    `;
+                }
+            });
+            renderPCGame();
+        }
+
+        // ================= 6. MINI-GAME 2: LAN CRIMPING & TESTER =================
+        const wireDefinitions = {
+            'WO': { label: 'Putih Oranye', short: 'P.Oranye', style: 'background: repeating-linear-gradient(45deg, #ffffff, #ffffff 4px, #f97316 4px, #f97316 8px);' },
+            'O':  { label: 'Oranye', short: 'Oranye', style: 'background-color: #f97316;' },
+            'WG': { label: 'Putih Hijau', short: 'P.Hijau', style: 'background: repeating-linear-gradient(45deg, #ffffff, #ffffff 4px, #16a34a 4px, #16a34a 8px);' },
+            'B':  { label: 'Biru', short: 'Biru', style: 'background-color: #2563eb;' },
+            'WB': { label: 'Putih Biru', short: 'P.Biru', style: 'background: repeating-linear-gradient(45deg, #ffffff, #ffffff 4px, #2563eb 4px, #2563eb 8px);' },
+            'G':  { label: 'Hijau', short: 'Hijau', style: 'background-color: #16a34a;' },
+            'WBR':{ label: 'Putih Cokelat', short: 'P.Cokelat', style: 'background: repeating-linear-gradient(45deg, #ffffff, #ffffff 4px, #78350f 4px, #78350f 8px);' },
+            'BR': { label: 'Cokelat', short: 'Cokelat', style: 'background-color: #78350f;' }
+        };
+
+        const standardsMap = {
+            'T568B': ['WO', 'O', 'WG', 'B', 'WB', 'G', 'WBR', 'BR'],
+            'T568A': ['WG', 'G', 'WO', 'B', 'WB', 'O', 'WBR', 'BR']
+        };
+
+        let currentWires = [];
+        let selectedWireIdx = 0;
+
+        function resetLANGame() {
+            const std = document.getElementById('lanStandardSelect')?.value || 'T568B';
+            const base = [...standardsMap[std]];
+            // Shuffle array
+            for (let i = base.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [base[i], base[j]] = [base[j], base[i]];
+            }
+            currentWires = base;
+            selectedWireIdx = 0;
+
+            document.getElementById('lanTesterBadge').innerText = 'READY';
+            document.getElementById('lanTesterBadge').className = 'px-2.5 py-0.5 rounded bg-slate-900 text-slate-400 font-mono text-[11px]';
+            document.getElementById('lanResultMsg').innerHTML = `Susun ke-8 warna kabel sesuai standar <strong>${std}</strong>, lalu tekan tombol <strong>Crimp RJ-45 & Uji LAN Tester</strong>.`;
+            renderLANGame();
+            renderLANLeds([]);
+        }
+
+        function renderLANGame() {
+            const grid = document.getElementById('lanWiresGrid');
+            const palette = document.getElementById('wireColorPalette');
+            if (!grid || !palette) return;
+
+            grid.innerHTML = '';
+            currentWires.forEach((code, idx) => {
+                const info = wireDefinitions[code];
+                const isSelected = selectedWireIdx === idx;
+                const el = document.createElement('button');
+                el.type = 'button';
+                el.onclick = () => {
+                    if (selectedWireIdx === idx) return;
+                    // Swap wires on second click for fast sorting
+                    const temp = currentWires[selectedWireIdx];
+                    currentWires[selectedWireIdx] = currentWires[idx];
+                    currentWires[idx] = temp;
+                    selectedWireIdx = idx;
+                    renderLANGame();
+                };
+                el.className = `p-2 rounded-xl border text-center transition-all flex flex-col items-center gap-1.5 ${
+                    isSelected
+                        ? 'border-accent bg-accent-soft ring-2 ring-sky-500/30'
+                        : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-slate-400'
+                }`;
+
+                el.innerHTML = `
+                    <span class="text-[10px] font-mono font-bold text-slate-500">Pin ${idx + 1}</span>
+                    <div class="w-4 h-12 rounded-full border border-slate-400/50 shadow-inner" style="${info.style}"></div>
+                    <span class="text-[10px] font-bold text-slate-800 dark:text-slate-200 leading-tight">${info.short}</span>
+                `;
+                grid.appendChild(el);
+            });
+
+            document.getElementById('selectedPinLabel').innerText = `Pin ${selectedWireIdx + 1}`;
+
+            palette.innerHTML = '';
+            Object.keys(wireDefinitions).forEach(code => {
+                const info = wireDefinitions[code];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => {
+                    currentWires[selectedWireIdx] = code;
+                    renderLANGame();
+                };
+                btn.className = "px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-accent flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200";
+                btn.innerHTML = `
+                    <span class="w-3 h-3 rounded-full border border-slate-400/50 shrink-0" style="${info.style}"></span>
+                    <span>${info.short}</span>
+                `;
+                palette.appendChild(btn);
+            });
+        }
+
+        function renderLANLeds(results) {
+            const container = document.getElementById('lanLedsContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            for (let i = 0; i < 8; i++) {
+                const status = results[i];
+                let ledClass = 'bg-slate-800 border-slate-700 text-slate-500';
+                let label = 'OFF';
+
+                if (status === true) {
+                    ledClass = 'bg-emerald-500/20 border-emerald-500 text-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.4)]';
+                    label = 'OK';
+                } else if (status === false) {
+                    ledClass = 'bg-rose-500/20 border-rose-500 text-rose-400 shadow-[0_0_12px_rgba(244,63,94,0.4)]';
+                    label = 'ERR';
+                }
+
+                const led = document.createElement('div');
+                led.className = `p-2.5 rounded-xl border text-center font-mono transition-all ${ledClass}`;
+                led.innerHTML = `
+                    <div class="text-[10px] font-bold">PIN ${i + 1}</div>
+                    <div class="text-xs font-extrabold mt-0.5">${label}</div>
+                `;
+                container.appendChild(led);
+            }
+        }
+
+        function crimpAndTestLAN() {
+            const std = document.getElementById('lanStandardSelect').value;
+            const target = standardsMap[std];
+            const pinResults = currentWires.map((wire, idx) => wire === target[idx]);
+            const allCorrect = pinResults.every(Boolean);
+
+            renderLANLeds(pinResults);
+
+            const badge = document.getElementById('lanTesterBadge');
+            const msg = document.getElementById('lanResultMsg');
+
+            if (allCorrect) {
+                badge.innerText = 'PASS (1–8 OK)';
+                badge.className = 'px-2.5 py-0.5 rounded bg-emerald-950 border border-emerald-500 text-emerald-400 font-mono text-[11px] font-bold';
+                msg.innerHTML = `<span class="text-emerald-400 font-bold">Crimping Berhasil Sempurna!</span> Seluruh 8 pin sesuai standar <strong>${std}</strong> dan sinyal LAN terhubung penuh (1 Gbps).`;
+            } else {
+                const wrongPins = pinResults.map((ok, i) => (!ok ? `Pin ${i + 1}` : null)).filter(Boolean).join(', ');
+                badge.innerText = 'CROSS / FAIL';
+                badge.className = 'px-2.5 py-0.5 rounded bg-rose-950 border border-rose-500 text-rose-400 font-mono text-[11px] font-bold';
+                msg.innerHTML = `<span class="text-rose-400 font-bold">Urutan Kabel Salah!</span> Posisi warna keliru pada: <strong>${wrongPins}</strong>. Silakan perbaiki urutan pin tersebut.`;
+            }
+        }
+
+        function toggleWiringHint() {
+            const box = document.getElementById('lanHintBox');
+            const std = document.getElementById('lanStandardSelect').value;
+            const list = standardsMap[std].map((c, i) => `${i + 1}. ${wireDefinitions[c].label}`).join(' → ');
+            box.innerHTML = `<strong>Urutan Standar ${std}:</strong><br>${list}`;
+            box.classList.toggle('hidden');
+        }
+
+        // ================= 7. MOBILE MENU, COPY EMAIL & CONTACT FORM =================
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('mobileMenuIcon');
+            const isHidden = menu.classList.toggle('hidden');
+            icon.className = isHidden ? 'fa-solid fa-bars text-base' : 'fa-solid fa-xmark text-base';
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('mobileMenuIcon');
+            menu.classList.add('hidden');
+            icon.className = 'fa-solid fa-bars text-base';
+        }
+
+        function copyEmailAddress() {
+            const emailText = document.getElementById('emailText').innerText.trim();
+            const tempInput = document.createElement('input');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const btnText = document.getElementById('copyBtnText');
+            const copyIcon = document.getElementById('copyIcon');
+            btnText.innerText = 'Tersalin!';
+            copyIcon.className = 'fa-solid fa-check text-emerald-500';
+
+            setTimeout(() => {
+                btnText.innerText = 'Salin';
+                copyIcon.className = 'fa-regular fa-copy';
+            }, 2000);
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value.trim();
+            const topic = document.getElementById('serviceTopic').value;
+            const message = document.getElementById('senderMessage').value.trim();
+            const feedback = document.getElementById('formFeedback');
+            const feedbackText = document.getElementById('formFeedbackText');
+
+            const waText = encodeURIComponent(`Halo Christian Aditya, saya ${name}.\nKebutuhan: ${topic}\nDetail: ${message}`);
+            window.open(`https://wa.me/6289653184453?text=${waText}`, '_blank');
+
+            feedbackText.innerText = `Terima kasih, ${name}! Mengarahkan pesan Anda ke WhatsApp Christian Aditya (0896-5318-4453).`;
+            feedback.classList.remove('hidden');
+            e.target.reset();
+
+            setTimeout(() => {
+                feedback.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Initialize on Load
+        window.onload = function() {
+            initTheme();
+            renderProjects();
+            renderPCGame();
+            resetLANGame();
+        };
+    </script>
+</body>
+</html>
